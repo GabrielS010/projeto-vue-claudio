@@ -232,8 +232,14 @@ header h1 {
     gap: 8px;
   }
 
-  .usuario-nome {
-    display: none;
-  }
+.usuario-nome {
+  display: block;
+  font-size: 0.8rem;
+}
+
+header h1 {
+  font-size: 1.5rem;
+}
+
 }
 </style>

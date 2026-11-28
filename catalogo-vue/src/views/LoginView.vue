@@ -7,7 +7,7 @@
           <p>Acesse sua conta para continuar</p>
         </div>
 
-        <form @submit.prevent="handleLogin" class="login-form" novalidate>
+        <form @submit.prevent="handleLogin" class="login-form">
           <div class="campo">
             <label for="email">E-mail</label>
             <input
@@ -37,7 +37,7 @@
           <p v-if="erro" class="mensagem-erro" role="alert">{{ erro }}</p>
 
           <button type="submit" :disabled="carregando" class="btn-entrar">
-            {{ carregando ? 'Entrando...' : 'Entrar' }}
+            {{ carregando ? "Entrando..." : "Entrar" }}
           </button>
         </form>
       </div>
@@ -50,32 +50,38 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref } from "vue";
+import { useRouter } from "vue-router";
 
-const router = useRouter()
+const router = useRouter();
 
-const email = ref('')
-const senha = ref('')
-const erro = ref('')
-const carregando = ref(false)
+const email = ref("");
+const senha = ref("");
+const erro = ref("");
+const carregando = ref(false);
 
 // Usuário de teste (simulação)
-const usuarioValido = { email: 'admin@teste.com', senha: '123456' }
+const usuarioValido = { email: "admin@teste.com", senha: "123456" };
 
 async function handleLogin() {
-  erro.value = ''
-  carregando.value = true
+  erro.value = "";
+  carregando.value = true;
 
   // Simula latência de uma requisição real
-  await new Promise(resolve => setTimeout(resolve, 800))
+  await new Promise((resolve) => setTimeout(resolve, 800));
 
-  if (email.value === usuarioValido.email && senha.value === usuarioValido.senha) {
-    localStorage.setItem('usuarioLogado', JSON.stringify({ nome: 'Administrador', email: email.value }))
-    router.push('/catalogo')
+  if (
+    email.value === usuarioValido.email &&
+    senha.value === usuarioValido.senha
+  ) {
+    localStorage.setItem(
+      "usuarioLogado",
+      JSON.stringify({ nome: "Administrador", email: email.value }),
+    );
+    router.push("/catalogo");
   } else {
-    erro.value = 'E-mail ou senha incorretos.'
-    carregando.value = false
+    erro.value = "E-mail ou senha incorretos.";
+    carregando.value = false;
   }
 }
 </script>
