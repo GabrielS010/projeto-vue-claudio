@@ -1,8 +1,29 @@
-/* Variáveis e estilos globais */
+/* Variáveis e sistema visual global — Tema Claro e-Store */
 :root {
-  --bg-color: #0f172a;
-  --text-color: #f8fafc;
-  --primary-color: #4f46e5;
+  --bg-color: #F6F7F2;
+  --surface-color: #FFFFFF;
+  --surface-subtle: #EDF1E6;
+  --text-color: #183A34;
+  --primary-color: #2F7868;
+  --primary-hover: #246153;
+  --accent-color: #D7E7A1;
+  --border-color: #E1E6DF;
+  --border-hover: #C9D2C8;
+  --muted-color: #65736D;
+  --placeholder-color: #93A09A;
+  --stage-bg: #F2F4EE;
+
+  --error-color: #B91C1C;
+  --error-bg: #FEF2F2;
+  --error-border: #FECACA;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --shadow-sm: 0 1px 3px rgba(24, 58, 52, 0.05);
+  --shadow-md: 0 8px 24px rgba(24, 58, 52, 0.08);
+  --focus-ring: 0 0 0 3px rgba(47, 120, 104, 0.16);
 }
 
 *,
@@ -11,9 +32,19 @@
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
+  padding: 0;
   background-color: var(--bg-color);
   color: var(--text-color);
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font-family: inherit;
 }
